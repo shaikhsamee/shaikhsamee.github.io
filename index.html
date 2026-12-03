@@ -1,1 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Website | Home</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #f8fafc;
+            color: #1e293b;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: white;
+            box-shadow: 0 2px 15px #0000000d;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #6366f1;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #334155;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #6366f1;
+        }
+
+        .nav-btn {
+            background: #6366f1;
+            color: white;
+            padding: 11px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 540px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 70px 20px;
+            background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 60px);
+            line-height: 1.15;
+            margin-bottom: 22px;
+            color: #1e1b4b;
+        }
+
+        .hero h1 span {
+            color: #6366f1;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            padding: 14px 28px;
+            background: #6366f1;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .hero-btn:hover {
+            background: #4f46e5;
+            transform: translateY(-3px);
+        }
+
+        /* FEATURES */
+        .features {
+            padding: 75px 8%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .section-desc {
+            color: #64748b;
+            margin-bottom: 45px;
+        }
+
+        .feature-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px #00000008;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 30px #00000012;
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 18px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 12px;
+            font-size: 21px;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        /* ABOUT */
+        .about {
+            padding: 70px 8%;
+            background: #eef2ff;
+            text-align: center;
+        }
+
+        .about p {
+            max-width: 650px;
+            margin: 20px auto 0;
+            color: #64748b;
+            line-height: 1.8;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #1e1b4b;
+            color: white;
+            text-align: center;
+            padding: 28px;
+        }
+
+        /* MOBILE */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 27px;
+            cursor: pointer;
+            color: #334155;
+        }
+
+        @media(max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                text-align: center;
+                padding: 25px;
+                gap: 22px;
+                box-shadow: 0 10px 15px #00000010;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-btn {
+                display: none;
+            }
+
+            .feature-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                min-height: 480px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">MyWebsite.</div>
+
+        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" onclick="closeMenu()">Home</a></li>
+            <li><a href="#features" onclick="closeMenu()">Features</a></li>
+            <li><a href="#about" onclick="closeMenu()">About</a></li>
+            <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+        </ul>
+
+        <a href="#contact" class="nav-btn">Get Started</a>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Build Something <span>Amazing.</span></h1>
+
+            <p>
+                Welcome to my beautiful website.
+                Explore new ideas, discover amazing features
+                and create something extraordinary.
+            </p>
+
+            <a href="#features" class="hero-btn">
+                Explore More →
+            </a>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features" id="features">
+
+        <h2 class="section-title">What We Offer</h2>
+
+        <p class="section-desc">
+            Everything you need to get started.
+        </p>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3>Fast Performance</h3>
+                <p>
+                    Enjoy a smooth and fast experience
+                    with a lightweight website.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3>Beautiful Design</h3>
+                <p>
+                    Modern layouts and attractive colors
+                    make your website stand out.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Mobile Friendly</h3>
+                <p>
+                    Your website looks great on phones,
+                    tablets and desktop screens.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about" id="about">
+        <h2 class="section-title">About Us</h2>
+
+        <p>
+            We believe in creating simple, beautiful and
+            useful digital experiences. This is our little
+            corner of the internet where creativity meets
+            technology.
+        </p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <p>© 2026 MyWebsite. All Rights Reserved.</p>
+        <p style="margin-top:10px">
+            Made with ❤️ using HTML & CSS
+        </p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("navLinks")
+                .classList.toggle("active");
+        }
+
+        function closeMenu() {
+            document.getElementById("navLinks")
+                .classList.remove("active");
+        }
+    </script>
+
+</body>
+
+</html>
